@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your dashboard — SkillSwap</title>
+    <link rel="stylesheet" href="style.css?v=10">
+</head>
+<body class="dashboard-page">
+<header class="navbar dashboard-navbar">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">↔</span> SkillSwap</a>
+    <nav aria-label="Dashboard navigation">
+        <a data-member-navigation href="#my-skills">My skills</a><a data-member-navigation href="#explore">Explore</a><a data-member-navigation href="#people">People</a><a data-member-navigation href="#messages">Messages</a><a data-member-navigation href="#requests">Requests</a>
+        <a data-admin-navigation href="#adminPanel" hidden>Admin</a>
+        <button id="logoutBtn" class="logout-btn" type="button">Log out</button>
+    </nav>
+</header>
+<main class="dashboard">
+    <div class="dashboard-shell">
+        <aside class="dashboard-sidebar" aria-label="Dashboard sections">
+            <p class="sidebar-label">Workspace</p>
+            <a class="sidebar-link is-active" data-member-navigation href="#explore"><span aria-hidden="true">⌕</span> Discover skills</a>
+            <a class="sidebar-link" data-member-navigation href="#people"><span aria-hidden="true">♙</span> Find people</a>
+            <a class="sidebar-link" data-member-navigation href="#my-skills"><span aria-hidden="true">▦</span> My skills</a>
+            <a class="sidebar-link" data-member-navigation href="#requests"><span aria-hidden="true">↔</span> Requests</a>
+            <a class="sidebar-link" data-member-navigation href="#messages"><span aria-hidden="true">✉</span> Messages</a>
+            <a class="sidebar-link" data-member-navigation href="#notifications"><span aria-hidden="true">◉</span> Notifications</a>
+            <a class="sidebar-link" data-member-navigation href="#profile"><span aria-hidden="true">◎</span> My profile</a>
+            <a class="sidebar-link" data-member-navigation href="#settings"><span aria-hidden="true">⚙</span> Settings</a>
+            <a class="sidebar-link" data-admin-navigation href="#adminPanel" hidden><span aria-hidden="true">▤</span> Admin overview</a>
+            <div class="sidebar-card"><span class="sidebar-spark" aria-hidden="true">✦</span><strong>Good things are shared.</strong><p>Offer what you know. Find what you’d love to learn.</p></div>
+        </aside>
+        <div class="dashboard-main">
+            <p id="dashboardConnectionHint" class="dashboard-connection-hint" role="status">
+                Live data needs the local app server. Open <strong>http://localhost:5500/dashboard.html</strong> with Live Server (not a file:// page), then sign in again there.
+            </p>
+            <section class="welcome dashboard-welcome">
+                <div><p id="dashboardEyebrow" class="eyebrow">Your learning space</p><h1>Good to have you here, <span id="welcomeName">friend</span>.</h1><p id="dashboardIntro">Every exchange starts with a little curiosity. What’s yours today?</p></div>
+                <a data-member-navigation href="#explore" class="btn">Explore skills <span aria-hidden="true">↓</span></a>
+            </section>
+            <section id="adminPanel" class="dashboard-card admin-panel" data-admin-panel hidden>
+                <div class="section-title"><div><p class="eyebrow">Platform status</p><h2>Admin overview</h2></div></div>
+                <p class="conversation-hint">Live totals from the SkillSwap database.</p>
+                <div id="adminStats" class="admin-stats" aria-live="polite">Loading admin overview…</div>
+            </section>
+            <section id="profile" class="dashboard-card profile-card">
+                <div class="section-title">
+                    <div><p class="eyebrow">A little about you</p><h2>Your profile</h2></div>
+                    <div class="profile-controls">
+                        <button id="editProfileBtn" class="btn btn-outline btn-small" type="button">Edit profile</button>
+                        <span class="profile-initial" id="profileInitial">S</span>
+                    </div>
+                </div>
+                <div id="profileDetails" class="profile-details" aria-live="polite">Loading your profile…</div>
+                <form id="profileEditForm" class="profile-edit-form" hidden>
+                    <label for="profileName">Full name</label>
+                    <input id="profileName" name="name" type="text" maxlength="80" autocomplete="name" required>
+                    <label for="profileBio">About me</label>
+                    <textarea id="profileBio" name="bio" maxlength="500" rows="3" placeholder="Share a little about yourself"></textarea>
+                    <label for="profileLocation">Location</label>
+                    <input id="profileLocation" name="location" type="text" maxlength="120" autocomplete="address-level2" placeholder="City or region">
+                    <div class="card-actions">
+                        <button class="btn btn-small" type="submit">Save changes</button>
+                        <button id="cancelProfileEdit" class="btn btn-outline btn-small" type="button">Cancel</button>
+                    </div>
+                </form>
+                <p id="profileMessage" class="message" role="status" aria-live="polite"></p>
+            </section>
+            <section id="settings" class="dashboard-card" data-member-only>
+                <div class="section-title"><div><p class="eyebrow">Your account</p><h2>Settings</h2></div></div>
+                <div class="settings-grid">
+                    <form id="avatarForm" class="settings-form">
+                        <h3>Profile picture</h3>
+                        <img id="avatarPreview" class="avatar-preview" alt="Profile picture preview" hidden>
+                        <label for="avatarFile">Upload PNG or JPEG <span class="label-hint">Up to 5 MB</span></label>
+                        <input id="avatarFile" type="file" accept="image/png,image/jpeg" required>
+                        <button class="btn btn-small" type="submit">Save picture</button>
+                        <p id="avatarMessage" class="message" role="status" aria-live="polite"></p>
+                    </form>
+                    <form id="passwordChangeForm" class="settings-form">
+                        <h3>Change password</h3>
+                        <label for="currentPassword">Current password</label>
+                        <input id="currentPassword" type="password" autocomplete="current-password" required>
+                        <label for="newPassword">New password <span class="label-hint">At least 8 characters</span></label>
+                        <input id="newPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+                        <label for="confirmNewPassword">Confirm new password</label>
+                        <input id="confirmNewPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+                        <button class="btn btn-small" type="submit">Update password</button>
+                        <p id="passwordChangeMessage" class="message" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </section>
+            <section id="my-skills" class="dashboard-card" data-member-only>
+                <div class="section-title"><div><p class="eyebrow">Your side of the swap</p><h2>My skills</h2></div></div>
+                <form id="skillForm" class="skill-form">
+                    <div class="form-row"><div><label for="skillName">Skill name</label><input type="text" id="skillName" maxlength="100" placeholder="e.g. UX design" required></div>
+                    <div><label for="skillType">I want to</label><select id="skillType" required><option value="">Choose one</option><option value="TEACH">Teach this</option><option value="LEARN">Learn this</option></select></div></div>
+                    <div class="form-row"><div><label for="skillCategory">Category <span class="label-hint">Optional</span></label><input type="text" id="skillCategory" maxlength="60" placeholder="e.g. Design"></div>
+                    <div><label for="skillLevel">Experience level <span class="label-hint">Optional</span></label><select id="skillLevel"><option value="">Choose level</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div></div>
+                    <label for="skillDescription">A little more about it <span class="label-hint">Optional</span></label><textarea id="skillDescription" maxlength="1000" placeholder="What can you share or what would you like to learn?"></textarea>
+                    <button type="submit" class="btn">Add skill <span aria-hidden="true">+</span></button>
+                </form>
+                <p id="skillMessage" class="message" role="status" aria-live="polite"></p>
+                <div id="mySkillsList" class="card-container" aria-live="polite">Loading your skills…</div>
+            </section>
+            <section id="explore" class="dashboard-card" data-member-only>
+                <div class="section-title"><div><p class="eyebrow">Something new is out there</p><h2>Explore skills</h2></div></div>
+                <form id="skillSearchForm" class="search-form">
+                    <label class="sr-only" for="skillTypeFilter">Listing type</label>
+                    <select id="skillTypeFilter"><option value="TEACH">People teaching</option><option value="LEARN">People wanting to learn</option></select>
+                    <label class="sr-only" for="skillSearch">Search skills</label><input type="search" id="skillSearch" placeholder="Search by skill name">
+                    <label class="sr-only" for="categoryFilter">Filter by category</label><input type="search" id="categoryFilter" placeholder="Filter by category">
+                    <button type="submit" class="btn">Search</button><button type="button" id="clearSearch" class="btn btn-outline">Clear</button>
+                </form>
+                <nav id="skillCategoryNav" class="skill-category-nav" aria-label="Skill categories"></nav>
+                <div id="skillsList" class="card-container category-section-list" aria-live="polite">Loading skills…</div>
+            </section>
+            <section id="people" class="dashboard-card" data-member-only>
+                <div class="section-title"><div><p class="eyebrow">Your learning community</p><h2>Find people</h2></div></div>
+                <form id="peopleSearchForm" class="search-form">
+                    <label class="sr-only" for="peopleSearch">Search people and their skills</label>
+                    <input id="peopleSearch" type="search" maxlength="100" placeholder="Search by name or skill">
+                    <button class="btn" type="submit">Search</button>
+                    <button id="clearPeopleSearch" class="btn btn-outline" type="button">Clear</button>
+                </form>
+                <div id="peopleList" class="card-container" aria-live="polite">Search community profiles and skills.</div>
+            </section>
+            <section id="messages" class="dashboard-card" data-member-only>
+                <div class="section-title">
+                    <div><p class="eyebrow">Keep in touch</p><h2>Chat and messages</h2></div>
+                    <button id="refreshConversations" class="btn btn-outline btn-small" type="button">Refresh</button>
+                </div>
+                <p class="conversation-hint">Open a conversation to view its messages and send a reply.</p>
+                <div id="conversationList" class="request-list conversation-list" aria-live="polite">Loading your conversations…</div>
+            </section>
+            <section id="requests" class="dashboard-card" data-member-only>
+                <div class="section-title"><div><p class="eyebrow">Keep the conversation going</p><h2>Exchange requests</h2></div></div>
+                <h3 class="subsection-title">Received</h3><div id="receivedRequestsList" class="request-list" aria-live="polite">Loading received requests…</div>
+                <h3 class="subsection-title">Sent</h3><div id="sentRequestsList" class="request-list" aria-live="polite">Loading sent requests…</div>
+            </section>
+            <section id="notifications" class="dashboard-card" data-member-only>
+                <div class="section-title"><div><p class="eyebrow">A little nudge</p><h2>Notifications</h2></div></div>
+                <div id="notificationsList" class="request-list" aria-live="polite">Loading notifications…</div>
+            </section>
+        </div>
+    </div>
+</main>
+<footer class="site-footer dashboard-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">↔</span> SkillSwap</a><small>Keep sharing what you know.</small></footer>
+<dialog id="requestDialog" class="message-dialog" aria-labelledby="requestDialogTitle">
+    <div class="dialog-heading">
+        <div><p class="eyebrow">Start an exchange</p><h2 id="requestDialogTitle">Request a skill exchange</h2></div>
+        <button id="closeRequestDialog" class="dialog-close" type="button" aria-label="Close request form">×</button>
+    </div>
+    <p id="requestSkillSummary" class="conversation-hint"></p>
+    <form id="requestForm" class="message-form">
+        <label for="requestMessage">Message to include</label>
+        <textarea id="requestMessage" maxlength="1000" placeholder="Introduce yourself and explain what you would like to learn or share." required></textarea>
+        <div class="dialog-actions request-form-actions">
+            <button type="submit" class="btn">Send request <span aria-hidden="true">→</span></button>
+            <button id="cancelRequest" type="button" class="btn btn-outline">Cancel</button>
+        </div>
+    </form>
+    <p id="requestStatus" class="message" role="status" aria-live="polite"></p>
+</dialog>
+<dialog id="messageDialog" class="message-dialog" aria-labelledby="messageDialogTitle">
+    <div class="dialog-heading">
+        <div><p class="eyebrow">Private message</p><h2 id="messageDialogTitle">Chat with a member</h2></div>
+        <div class="dialog-actions">
+            <button id="refreshConversation" class="btn btn-outline btn-small" type="button">Refresh</button>
+            <button id="closeMessageDialog" class="dialog-close" type="button" aria-label="Close chat">×</button>
+        </div>
+    </div>
+    <div id="messageHistory" class="message-history" aria-live="polite"></div>
+    <form id="messageForm" class="message-form">
+        <label class="sr-only" for="messageContent">Your message</label>
+        <textarea id="messageContent" maxlength="2000" placeholder="Write a thoughtful message…" required></textarea>
+        <button type="submit" class="btn">Send message <span aria-hidden="true">→</span></button>
+        <p id="messageStatus" class="message" role="status" aria-live="polite"></p>
+    </form>
+</dialog>
+<dialog id="memberProfileDialog" class="message-dialog member-profile-dialog" aria-labelledby="memberProfileName">
+    <div class="dialog-heading">
+        <div><p class="eyebrow">Community member</p><h2 id="memberProfileName">Member profile</h2></div>
+        <button id="closeMemberProfileDialog" class="dialog-close" type="button" aria-label="Close member profile">×</button>
+    </div>
+    <div class="card-actions profile-dialog-actions">
+        <button id="memberProfileChat" class="btn btn-small" type="button">Message member</button>
+    </div>
+    <div id="memberProfileDetails" class="member-profile-details" aria-live="polite">Loading profile…</div>
+    <section class="member-reviews" aria-labelledby="memberReviewsTitle">
+        <div class="member-reviews-heading">
+            <h3 id="memberReviewsTitle">Community reviews</h3>
+            <p id="memberReviewSummary" class="member-review-summary"></p>
+        </div>
+        <div id="memberReviewsList" class="member-reviews-list" aria-live="polite">Loading reviews…</div>
+    </section>
+    <form id="reviewForm" class="review-form" hidden>
+        <h3>Leave a review</h3>
+        <label for="reviewRating">Rating</label>
+        <select id="reviewRating" required>
+            <option value="">Choose a rating</option>
+            <option value="5">5 — Excellent</option>
+            <option value="4">4 — Great</option>
+            <option value="3">3 — Good</option>
+            <option value="2">2 — Fair</option>
+            <option value="1">1 — Needs improvement</option>
+        </select>
+        <label for="reviewComment">Your feedback <span class="label-hint">Optional</span></label>
+        <textarea id="reviewComment" maxlength="1000" rows="3" placeholder="Share constructive feedback"></textarea>
+        <button class="btn btn-small" type="submit">Submit review</button>
+        <p id="reviewMessage" class="message" role="status" aria-live="polite"></p>
+    </form>
+</dialog>
+<script src="script.js?v=10"></script>
+</body>
+</html>

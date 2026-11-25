@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Share what you know and learn something new with SkillSwap, a community for peer-to-peer skill exchange.">
+    <title>SkillSwap — Share skills. Grow together.</title>
+    <link rel="stylesheet" href="style.css?v=10">
+</head>
+<body>
+<header class="navbar">
+    <a class="brand" href="index.html" aria-label="SkillSwap home"><span class="brand-mark" aria-hidden="true">↔</span> SkillSwap</a>
+    <nav aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#project">Project</a>
+        <a href="login.html">Log in</a>
+        <a href="login.html?admin=1">Admin</a>
+        <a href="register.html" class="nav-btn">Sign up <span aria-hidden="true">→</span></a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-content">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Skill exchange, no money involved</p>
+            <h1>Trade skills.<br><span>Grow together.</span></h1>
+            <p class="hero-copy">Teach what you know and learn what you have been meaning to. Browse skills shared by other people, then ask for an exchange that works for both of you.</p>
+            <div class="hero-actions">
+                <a href="register.html" class="btn">Create free account <span aria-hidden="true">→</span></a>
+            </div>
+            <p class="hero-note">Free to join. No payment details needed.</p>
+        </div>
+        <div class="hero-art">
+            <div class="match-preview" aria-label="Illustrative exchange preview, not a real member match">
+                <div class="match-preview-header"><span class="preview-dot"></span> Perfect match found <span class="preview-label">Example</span></div>
+                <div class="match-person">
+                    <span class="match-avatar match-avatar-purple" aria-hidden="true">Y</span>
+                    <div class="match-person-copy"><strong>You</strong><small>Can teach <span class="match-skill">Java</span></small></div>
+                </div>
+                <div class="match-arrow" aria-hidden="true">↕</div>
+                <div class="match-person">
+                    <span class="match-avatar match-avatar-blue" aria-hidden="true">P</span>
+                    <div class="match-person-copy"><strong>A skill partner</strong><small>Can teach <span class="match-skill">Photography</span></small></div>
+                </div>
+                <div class="match-preview-footer"><strong>Two people, two skills</strong><span>No payment involved</span></div>
+                <p class="preview-disclaimer">Illustration only — explore real community listings after you sign in.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="landing-section popular-section" id="popular-skills">
+        <div class="landing-heading">
+            <h2>Popular skills</h2>
+            <p>A few ideas to get you started. Browse the dashboard to see the skills people have actually shared.</p>
+        </div>
+        <div class="landing-skill-chips" aria-label="Example skill areas">
+            <span>SQL</span><span>Communication</span><span>Graphic design</span><span>Guitar</span>
+            <span>Java</span><span>JavaScript</span><span>Photography</span><span>Python</span>
+            <span>Spanish</span><span>UI/UX design</span><span>Video editing</span>
+        </div>
+    </section>
+
+    <section class="landing-section exchange-section" id="how-it-works">
+        <div class="landing-heading">
+            <h2>How an exchange works</h2>
+            <p>From creating an account to keeping the conversation going.</p>
+        </div>
+        <div class="exchange-overview">
+            <ol class="exchange-flow">
+                <li><div><strong>Create an account</strong><span>Register securely and tell the community a little about yourself.</span></div></li>
+                <li><div><strong>Add your skills</strong><span>List what you can teach and what you want to learn.</span></div></li>
+                <li><div><strong>Explore available skills</strong><span>Search real listings by skill name or category.</span></div></li>
+                <li><div><strong>Send an exchange request</strong><span>Choose a member and include a note about the skill you’re interested in.</span></div></li>
+                <li><div><strong>Respond to requests</strong><span>Accept or reject incoming requests from your dashboard.</span></div></li>
+                <li><div><strong>Coordinate with messages</strong><span>Continue the conversation with the other member.</span></div></li>
+                <li><div><strong>Stay up to date</strong><span>Check notifications for request and message updates.</span></div></li>
+            </ol>
+            <aside class="swap-example">
+                <h3>Who is swapping</h3>
+                <p class="example-caption">Illustrative profiles only — live members appear in your dashboard.</p>
+                <div class="swap-table-wrap">
+                    <table class="swap-table">
+                        <thead><tr><th>Member</th><th>Can teach</th><th>Wants to learn</th></tr></thead>
+                        <tbody>
+                            <tr><td><span class="table-member"><span class="table-avatar">A</span>Member A</span></td><td><span class="table-chip">Java</span></td><td><span class="table-chip table-chip-blue">Photography</span></td></tr>
+                            <tr><td><span class="table-member"><span class="table-avatar table-avatar-blue">B</span>Member B</span></td><td><span class="table-chip table-chip-blue">Photography</span></td><td><span class="table-chip">Java</span></td></tr>
+                            <tr><td><span class="table-member"><span class="table-avatar table-avatar-green">C</span>Member C</span></td><td><span class="table-chip table-chip-green">Python</span></td><td><span class="table-chip">Web design</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="example-note">Explore actual member skills and send a request when you find a good fit.</p>
+            </aside>
+        </div>
+    </section>
+
+    <section class="landing-section project-section" id="project">
+        <div class="landing-heading">
+            <h2>Everything in one place</h2>
+            <p>Tools that support real skill exchanges, from your profile through follow-up.</p>
+        </div>
+        <div class="feature-grid">
+            <article class="feature-card"><span class="feature-icon" aria-hidden="true">◎</span><h3>Profile and skills</h3><p>Share your role, interests, and the skills you can teach or want to learn.</p></article>
+            <article class="feature-card"><span class="feature-icon" aria-hidden="true">⌕</span><h3>Skill discovery</h3><p>Search available listings by name or category and explore members’ skills.</p></article>
+            <article class="feature-card"><span class="feature-icon" aria-hidden="true">↔</span><h3>Exchange requests</h3><p>Send a request, respond to incoming requests, and track their status.</p></article>
+            <article class="feature-card"><span class="feature-icon" aria-hidden="true">✉</span><h3>Messages</h3><p>Message another member to discuss the details of an exchange.</p></article>
+            <article class="feature-card"><span class="feature-icon" aria-hidden="true">★</span><h3>Ratings and reviews</h3><p>Read community feedback and leave a rating from a member’s profile.</p></article>
+            <article class="feature-card"><span class="feature-icon" aria-hidden="true">▦</span><h3>Your dashboard</h3><p>Manage skills, requests, notifications, profile details, and reviews in one place.</p></article>
+        </div>
+    </section>
+
+    <section class="landing-section under-hood">
+        <div class="landing-heading">
+            <h2>Under the hood</h2>
+            <p>Built as a connected web application with a Java API and persistent MySQL storage.</p>
+        </div>
+        <div class="tech-grid">
+            <article class="tech-card">
+                <h3>Application stack</h3>
+                <div class="tech-row"><strong>Frontend</strong><span>HTML, CSS, JavaScript, Fetch API</span></div>
+                <div class="tech-row"><strong>Backend</strong><span>Java 17, Spring Boot REST APIs</span></div>
+                <div class="tech-row"><strong>Security</strong><span>Spring Security, JWT authentication</span></div>
+                <div class="tech-row"><strong>Persistence</strong><span>Spring Data JPA and Hibernate</span></div>
+                <div class="tech-row"><strong>Database</strong><span>MySQL</span></div>
+            </article>
+            <article class="tech-card">
+                <h3>Core data</h3>
+                <div class="entity-list" aria-label="Core database models">
+                    <span>User profiles</span><span>Skills</span><span>Exchange requests</span>
+                    <span>Messages</span><span>Notifications</span><span>Reviews</span>
+                </div>
+                <p class="tech-description">Authenticated API requests connect the website to the backend and database.</p>
+            </article>
+            <article class="tech-card">
+                <h3>Designed for real exchanges</h3>
+                <p class="tech-description">Passwords are stored as hashes on the backend. Skill listings, requests, messages, and notifications are managed by the API rather than seeded in the browser.</p>
+                <a class="tech-link" href="register.html">Create an account <span aria-hidden="true">→</span></a>
+            </article>
+        </div>
+    </section>
+
+    <section class="closing-cta">
+        <div><p class="eyebrow">Ready to get started?</p><h2>Your next skill is somebody else’s everyday habit.</h2></div>
+        <a href="register.html" class="btn btn-light">Join SkillSwap <span aria-hidden="true">→</span></a>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">↔</span> SkillSwap</a>
+    <p>A community for sharing what you know.</p>
+    <div class="footer-links"><a href="#how-it-works">How it works</a><a href="#project">Project</a><a href="register.html">Sign up</a><a href="login.html?admin=1">Admin access</a></div>
+    <small>SkillSwap — share skills, learn together.</small>
+</footer>
+</body>
+</html>

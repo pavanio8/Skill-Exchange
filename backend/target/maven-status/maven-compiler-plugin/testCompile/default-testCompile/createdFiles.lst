@@ -1,0 +1,10 @@
+com\skillswap\SkillSwapWorkflowTest$SkillPayload.class
+com\skillswap\SkillSwapWorkflowTest$ExchangePayload.class
+com\skillswap\SkillSwapWorkflowTest$ReviewPayload.class
+com\skillswap\SkillSwapWorkflowTest$MessagePayload.class
+com\skillswap\SkillSwapWorkflowTest$ProfileUpdatePayload.class
+com\skillswap\SkillSwapWorkflowTest.class
+com\skillswap\SkillSwapWorkflowTest$LoginPayload.class
+com\skillswap\SkillSwapWorkflowTest$AdminRegisterPayload.class
+com\skillswap\DemoDataSeederTest.class
+com\skillswap\SkillSwapWorkflowTest$RegisterPayload.class

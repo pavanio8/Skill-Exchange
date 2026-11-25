@@ -1,0 +1,53 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run SkillSwap Spring Boot API",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"backend\\run-local.ps1"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Start SkillSwap Frontend Server (cmd)",
+			"type": "shell",
+			"command": "C:\\Program Files\\nodejs\\npx.cmd",
+			"args": [
+				"--yes",
+				"http-server",
+				"frontend",
+				"-p",
+				"5500",
+				"-a",
+				"127.0.0.1"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Test SkillSwap Backend Workflow",
+			"type": "shell",
+			"command": "C:\\Users\\swarn\\AppData\\Local\\Temp\\skillswap-maven-3.9.9\\apache-maven-3.9.9\\bin\\mvn.cmd",
+			"args": [
+				"-f",
+				"backend\\pom.xml",
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Start SkillSwap API (new terminal)",
+			"type": "shell",
+			"command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File backend\\run-local.ps1",
+			"isBackground": true
+		}
+	]
+}
